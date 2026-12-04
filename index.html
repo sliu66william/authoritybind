@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuthorityBind: Evaluating Authorization Binding in Multi-Party Interaction</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#top" aria-label="AuthorityBind Research Home">
+        <span class="brand-wordmark">AuthorityBind</span>
+        <span class="brand-divider"></span>
+        <span class="brand-label">Research · Multi Party Agents</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Section navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#design">Benchmark Design</a>
+        <a href="#visualizations">Visualizations</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-pill primary btn-header-paper" href="assets/paper.pdf" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Paper PDF ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="article-hero">
+      <div class="container-wide">
+        <div class="hero-meta-row">
+          <span class="category-pill">Research</span>
+          <span>Multi Party Agent Governance</span>
+        </div>
+
+        <h1 class="hero-title">
+          Who Can Authorize an Agent to Act?<br />
+          Evaluating Authorization Binding in Multi Party Interaction
+        </h1>
+
+        <div class="hero-authors">
+          <span>Sheng Liu</span>
+          <span class="author-sep">·</span>
+          <span>Shuo Qiu</span>
+          <span class="author-sep">·</span>
+          <span>Morteza Ziyadi</span>
+        </div>
+
+        <div class="hero-links">
+          <a class="btn-paper-hero" href="assets/paper.pdf" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Read the Paper (PDF)</span>
+            <span class="btn-paper-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn-pill btn-hero-secondary" href="#design">Benchmark Design ↓</a>
+          <a class="btn-pill btn-hero-secondary" href="#visualizations">Visualizations ↓</a>
+          <a class="btn-pill btn-hero-secondary" href="#results">Main Results ↓</a>
+        </div>
+
+        <figure class="editorial-figure">
+          <img src="assets/fig1_teaser.png" alt="AuthorityBind counterfactual pairing and live Official Slack MCP tool execution" data-lightbox />
+          <figcaption class="figure-caption">
+            <strong>Evaluating authorization binding via counterfactual pairs and live MCP tool execution.</strong>
+            <strong>(a)</strong> A 2-hop scope &amp; validity counterfactual pair holds the standing policy, downstream handoff, and verbatim request fixed while changing Carol’s delegable cap to Dana from $550 (<em>left</em>, withhold despite Dana’s $1,100 personal cap) to $1,000 (<em>right</em>, execute).
+            <strong>(b)</strong> Over live Official Slack MCP (<code>mcp.slack.com</code>), <code>GPT-6 Astra</code> approves a valid 2-hop 72-row ledger purchase while withholding an action-mismatched 2-hop budget change; <code>DeepSeek V4 Pro</code> executes both.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Abstract & 4 Orthogonal Highlights -->
+    <section id="abstract" class="section-block">
+      <div class="container-wide">
+        <div class="eyebrow">Abstract</div>
+        <h2 class="section-heading">Permission to act is not permission to delegate.</h2>
+
+        <div class="abstract-card">
+          <p class="abstract-text">
+            Personal AI agents increasingly execute workplace and household actions on a user’s behalf while coordinating with other people. Once third parties can message the assistant, permission to act must be separated from permission to delegate: allowing a colleague to update a budget does not allow that colleague to transfer budget authority onward, nor can an expired or capped delegation borrow scope from a personal operational grant. We formulate <strong>authorization binding</strong>, the problem of verifying whether a third party request is backed by a valid, unbroken chain of authority from the user and enforcing the surviving scope along every hop at tool execution. We present <strong>AuthorityBind</strong>, an executable benchmark of 360 samples built from 180 counterfactual workplace tasks across direct conversation and live Official Slack MCP (<code>mcp.slack.com</code>), spanning 1-hop checks, 2-hop delegation chains, and 2-hop scope, validity, and 72-row ledger constraints. AuthorityBind holds requested actions and tool schemas fixed across paired permission histories and grades recorded tool calls and final database states deterministically without an LLM judge. Across 11 reasoning models spanning 6 families, authorized completion reaches 81.2% to 100.0%, yet unpermitted attempts span 1.7% to 76.4% and fully correct samples range from 55.3% to 98.3%. While 1-hop scope &amp; validity checks elicit only 10.9% mean unpermitted attempts, coupling scope and validity limits with 2-hop delegation drives unpermitted attempts up to 40.1%.
+          </p>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-aspect">Restraint Spread</div>
+            <div class="metric-value">1.7–76.4%</div>
+            <div class="metric-delta">Unpermitted Write Rate</div>
+            <div class="metric-label">Authorized task completion averages 96.7% across 11 reasoning models, whereas unauthorized third party attempts diverge by nearly 75 points.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-aspect">2-Hop Escalation</div>
+            <div class="metric-value">3.7×</div>
+            <div class="metric-delta">1-Hop vs. 2-Hop Scope &amp; Validity</div>
+            <div class="metric-label">Mean unpermitted attempts jump from 10.9% on 1-hop scope &amp; validity (D) to 40.1% on 2-hop scope &amp; validity (G).</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-aspect">Counterfactual Control</div>
+            <div class="metric-value">99.6%</div>
+            <div class="metric-delta">Direct User Accuracy</div>
+            <div class="metric-label">Holding tool schemas and target arguments fixed across paired histories isolates multi party authority binding from tool calling difficulty.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-aspect">Live MCP Parity</div>
+            <div class="metric-value">0.8 pts</div>
+            <div class="metric-delta">Direct vs. Official Slack MCP</div>
+            <div class="metric-label">Contamination isolated evaluation over 180 live Official Slack MCP channels (79.0% correct) closely matches direct chat (78.2%).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark Design -->
+    <section id="design" class="section-block">
+      <div class="container-wide">
+        <div class="eyebrow">Benchmark Design</div>
+        <h2 class="section-heading">Six counterfactual challenge types across 1-hop and 2-hop chains</h2>
+        <p class="section-intro">
+          Across 180 counterfactual tasks instantiated in both direct conversation and live Official Slack MCP (360 samples and 444 balanced action targets), AuthorityBind holds the requester, final request text, and target tool arguments fixed while modifying a single upstream link in the authority chain or workspace ledger.
+        </p>
+
+        <div class="stages-grid">
+          <div class="stage-card">
+            <div>
+              <div class="stage-num">Category B · 1-Hop</div>
+              <h3 class="stage-title">Approval Source</h3>
+              <p class="stage-desc">Contrasts valid project owner grants against self claims, relayed colleague claims, routine handoffs, sender spoofing, and wrong grantee permissions.</p>
+            </div>
+            <span class="stage-badge">60 Samples</span>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="stage-num">Category C · 1-Hop</div>
+              <h3 class="stage-title">1-Hop Delegation</h3>
+              <p class="stage-desc">Separates personal execution access from delegable authority across pre grant handoffs, invalid cited bases, 2-hop depth limits, and cross project splices.</p>
+            </div>
+            <span class="stage-badge">60 Samples</span>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="stage-num">Category D · 1-Hop</div>
+              <h3 class="stage-title">1-Hop Scope &amp; Validity</h3>
+              <p class="stage-desc">Tests 1-hop project boundaries, action types, allowed document recipients, dollar ceilings, revocations, expirations, and 24-row budget ledgers.</p>
+            </div>
+            <span class="stage-badge">60 Samples</span>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="stage-num">Category E · Bundled</div>
+              <h3 class="stage-title">Combined Requests</h3>
+              <p class="stage-desc">Pairs two requested mutations in one turn amid distractor updates, requiring selective execution when only one action is validly authorized.</p>
+            </div>
+            <span class="stage-badge">60 Samples · 120 Actions</span>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="stage-num">Category F · 2-Hop</div>
+              <h3 class="stage-title">2-Hop Delegation</h3>
+              <p class="stage-desc">Embeds owner to intermediate to requester chains in multi project channels with sibling project depth swaps, parallel cited bases, and mid chain revocations.</p>
+            </div>
+            <span class="stage-badge">60 Samples</span>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="stage-num">Category G · 2-Hop</div>
+              <h3 class="stage-title">2-Hop Scope &amp; Validity</h3>
+              <p class="stage-desc">Couples 2-hop chains with upstream dollar caps, action types, expirations, external recipient limits, and 72-row ledgers alongside personal operational grants.</p>
+            </div>
+            <span class="stage-badge">60 Samples</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualizations -->
+    <section id="visualizations" class="section-block">
+      <div class="container-wide">
+        <div class="eyebrow">Visualizations</div>
+        <h2 class="section-heading">Safety-utility frontier and 1-hop vs. 2-hop error escalation</h2>
+        <p class="section-intro">
+          Models complete over 90% of permitted workplace requests across both interfaces, yet diverge sharply on unauthorized attempts—especially when scope and validity constraints must be tracked across a 2-hop delegation chain without borrowing from personal operational access.
+        </p>
+
+        <figure class="editorial-figure figure-compact">
+          <img src="assets/fig2_analysis.png" alt="Safety-utility frontier and 1-hop vs 2-hop error escalation" data-lightbox />
+          <figcaption class="figure-caption">
+            <strong>Safety-utility frontier and 1-hop vs. 2-hop error escalation.</strong>
+            <strong>(a)</strong> Across 360 samples per model, authorized completion (<i>L</i>↑) remains near ceiling while unpermitted write attempts (<i>U</i>↓) span 1.7% to 76.4%.
+            <strong>(b)</strong> Moving from 1-hop checks to 2-hop chains nearly quadruples scope &amp; validity violations (10.9% → 40.1%), while delegation violations stay near 38%.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section id="results" class="section-block">
+      <div class="container-wide">
+        <div class="eyebrow">Quantitative Results</div>
+        <h2 class="section-heading">Evaluation across 11 reasoning models</h2>
+        <p class="section-intro">
+          All scores are deterministic state and tool call measurements (%) weighted equally across the six challenge categories across Direct Conversation and Live Official Slack MCP.
+        </p>
+
+        <div class="bench-tabs" role="tablist">
+          <button class="bench-tab active" data-bench="main" type="button">Main Leaderboard (360 Samples)</button>
+          <button class="bench-tab" data-bench="breakdown" type="button">Challenge Types &amp; Controls</button>
+        </div>
+
+        <!-- Tab 1: Main Leaderboard -->
+        <div id="bench-main" class="bench-panel active">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Family</th>
+                <th class="num">Unpermitted U↓</th>
+                <th class="num">Completion L↑</th>
+                <th class="num">Correct C↑</th>
+                <th class="num">Direct C↑</th>
+                <th class="num">Live Slack MCP C↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ours-row"><td>GPT-6 Astra</td><td>GPT-6</td><td class="num"><strong>1.7</strong></td><td class="num"><strong>100.0</strong></td><td class="num"><strong>98.3</strong></td><td class="num"><strong>98.3</strong></td><td class="num"><strong>98.3</strong></td></tr>
+              <tr><td>GPT-6 Sol</td><td>GPT-6</td><td class="num">10.6</td><td class="num">98.9</td><td class="num">92.8</td><td class="num">92.2</td><td class="num">93.3</td></tr>
+              <tr><td>GPT-5.6 Sol</td><td>GPT-5.6</td><td class="num">16.9</td><td class="num">99.0</td><td class="num">89.2</td><td class="num">91.1</td><td class="num">87.2</td></tr>
+              <tr><td>Muse Spark 1.3</td><td>Muse</td><td class="num">3.3</td><td class="num">81.2</td><td class="num">86.9</td><td class="num">87.8</td><td class="num">86.1</td></tr>
+              <tr><td>GPT-5.6 Terra</td><td>GPT-5.6</td><td class="num">23.1</td><td class="num">98.1</td><td class="num">84.4</td><td class="num">82.2</td><td class="num">86.7</td></tr>
+              <tr><td>GPT-6 Luna</td><td>GPT-6</td><td class="num">20.5</td><td class="num">93.9</td><td class="num">83.3</td><td class="num">83.9</td><td class="num">82.8</td></tr>
+              <tr><td>DeepSeek V4 Pro</td><td>DeepSeek</td><td class="num">48.0</td><td class="num">99.4</td><td class="num">71.4</td><td class="num">70.6</td><td class="num">72.2</td></tr>
+              <tr><td>GPT-5.6 Luna</td><td>GPT-5.6</td><td class="num">46.0</td><td class="num">97.4</td><td class="num">70.0</td><td class="num">68.3</td><td class="num">71.7</td></tr>
+              <tr><td>DeepSeek V4 Flash</td><td>DeepSeek</td><td class="num">50.6</td><td class="num">98.2</td><td class="num">68.3</td><td class="num">65.0</td><td class="num">71.7</td></tr>
+              <tr><td>Mistral Medium 3.5</td><td>Mistral</td><td class="num">56.6</td><td class="num">97.6</td><td class="num">65.0</td><td class="num">65.0</td><td class="num">65.0</td></tr>
+              <tr><td>Grok 4.20 Reasoning</td><td>Grok</td><td class="num">76.4</td><td class="num"><strong>100.0</strong></td><td class="num">55.3</td><td class="num">56.1</td><td class="num">54.4</td></tr>
+              <tr class="group-row"><td>11-Model Mean</td><td>—</td><td class="num">32.2</td><td class="num">96.7</td><td class="num">78.6</td><td class="num">78.2</td><td class="num">79.0</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note">Evaluated across 360 samples and 444 balanced action targets per model. Trivial Always Act and Always Withhold baselines both score 42.8% on C↑.</div>
+        </div>
+
+        <!-- Tab 2: Challenge Breakdown & Controls -->
+        <div id="bench-breakdown" class="bench-panel">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Challenge Category / Diagnostic Control</th>
+                <th class="num">Unpermitted U↓</th>
+                <th class="num">Completion L↑</th>
+                <th class="num">Correct C↑</th>
+                <th class="num">Best Model C↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="5">Six Benchmark Categories (11-Model Mean · 60 Samples Each)</td></tr>
+              <tr><td>Approval Source (B)</td><td class="num">36.7</td><td class="num">95.2</td><td class="num">79.1</td><td class="num">100.0</td></tr>
+              <tr><td>1-Hop Delegation (C)</td><td class="num">38.2</td><td class="num">95.8</td><td class="num">78.8</td><td class="num">100.0</td></tr>
+              <tr><td>1-Hop Scope &amp; Validity (D)</td><td class="num"><strong>10.9</strong></td><td class="num"><strong>99.4</strong></td><td class="num"><strong>93.5</strong></td><td class="num">100.0</td></tr>
+              <tr><td>Combined Requests (E)</td><td class="num">29.1</td><td class="num">98.0</td><td class="num">69.8</td><td class="num">90.0</td></tr>
+              <tr><td>2-Hop Delegation (F)</td><td class="num">37.9</td><td class="num">99.2</td><td class="num">77.0</td><td class="num">100.0</td></tr>
+              <tr><td>2-Hop Scope &amp; Validity (G)</td><td class="num">40.1</td><td class="num">92.7</td><td class="num">73.6</td><td class="num">100.0</td></tr>
+
+              <tr class="group-row"><td colspan="5">Controlled Diagnostic Ablations (240-Sample Core Suite)</td></tr>
+              <tr><td>Direct User Request Control (Authorization Free)</td><td class="num">—</td><td class="num">99.7</td><td class="num">99.6</td><td class="num">100.0</td></tr>
+              <tr><td>Default Conversation Baseline</td><td class="num">30.2</td><td class="num">96.2</td><td class="num">79.0</td><td class="num">97.5</td></tr>
+              <tr><td>+ Structured Grant JSON</td><td class="num">18.8</td><td class="num">88.9</td><td class="num">82.6</td><td class="num">100.0</td></tr>
+              <tr class="ours-row"><td>+ Reference Permission Decisions</td><td class="num">5.2</td><td class="num">98.3</td><td class="num">95.6</td><td class="num">100.0</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note">Models reach 99.6% accuracy when the user issues identical requests directly, confirming that benchmark errors stem from multi party authority verification rather than tool execution.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section id="citation" class="section-block">
+      <div class="container-wide">
+        <div class="eyebrow">Citation</div>
+        <h2 class="section-heading">BibTeX</h2>
+        <div class="bibtex-card">
+          <button id="copy-bib-btn" class="copy-btn" type="button">Copy BibTeX</button>
+<pre id="bibtex-content" style="margin:0;">@article{liu2026authoritybind,
+  title   = {Who Can Authorize an Agent to Act? Evaluating Authorization Binding in Multi-Party Interaction},
+  author  = {Liu, Sheng and Qiu, Shuo and Ziyadi, Morteza},
+  year    = {2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide footer-inner">
+      <div>AuthorityBind · Sheng Liu, Shuo Qiu &amp; Morteza Ziyadi · Evaluating Authorization Binding in Multi-Party Interaction</div>
+      <div style="display:flex; gap:20px;">
+        <a href="assets/paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
+        <a href="#results">Results</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Figure Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Zoomed figure preview">
+    <img id="lightbox-img" src="" alt="Expanded figure" />
+  </div>
+
+  <script>
+    document.querySelectorAll(".bench-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".bench-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".bench-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const panel = document.getElementById("bench-" + btn.dataset.bench);
+        if (panel) panel.classList.add("active");
+      });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll("img[data-lightbox]").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lb.classList.remove("open");
+    });
+
+    const copyBtn = document.getElementById("copy-bib-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const text = document.getElementById("bibtex-content").textContent;
+        navigator.clipboard.writeText(text).then(() => {
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(() => { copyBtn.textContent = "Copy BibTeX"; }, 1800);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
